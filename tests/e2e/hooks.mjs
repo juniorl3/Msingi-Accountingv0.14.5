@@ -2,7 +2,9 @@ import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 const stub = new URL("./stub-sql.mjs", import.meta.url).href;
+const core = new URL("./tauri-core.mjs", import.meta.url).href;
 export async function resolve(spec, ctx, next) {
+  if (spec === "@tauri-apps/api/core") return { url: core, shortCircuit: true };
   if (spec === "@tauri-apps/plugin-sql") return { url: stub, shortCircuit: true };
   if (spec.startsWith(".") && ctx.parentURL && !/\.[a-z]+$/.test(spec)) {
     const base = path.resolve(path.dirname(fileURLToPath(ctx.parentURL)), spec);
