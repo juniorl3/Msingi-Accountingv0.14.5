@@ -1,5 +1,4 @@
-// Exercises the same Rust-command bridge used in production. The stub backend
-// owns one SQLite connection, so BEGIN, writes, reads, and COMMIT stay pinned.
+// Exercises the same Rust-command bridge used in production.
 process.env.MSINGI_STUB_POOL = "2";
 import assert from "node:assert/strict";
 const D: any = await import(new URL("../../src/db.ts", import.meta.url).pathname);

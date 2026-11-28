@@ -1,5 +1,4 @@
 // Stands in for the Rust-owned SQLite connection during e2e tests.
-// The production app uses one connection; this bridge models the same commands.
 import { DatabaseSync } from "node:sqlite";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
